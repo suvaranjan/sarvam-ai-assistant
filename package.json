@@ -1,0 +1,14 @@
+{
+  "name": "odia-voice-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "sarvamai": "^0.1.0"
+  }
+}

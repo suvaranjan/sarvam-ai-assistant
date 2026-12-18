@@ -13,7 +13,10 @@ if (!process.env.SARVAM_API_KEY && existsSync(".env")) {
     const eqIndex = trimmed.indexOf("=");
     if (eqIndex > 0) {
       const key = trimmed.slice(0, eqIndex).trim();
-      const val = trimmed.slice(eqIndex + 1).trim().replace(/^["']|["']$/g, "");
+      const val = trimmed
+        .slice(eqIndex + 1)
+        .trim()
+        .replace(/^["']|["']$/g, "");
       if (!process.env[key]) process.env[key] = val;
     }
   }
@@ -29,16 +32,24 @@ const PORT = Number(process.env.PORT) || 3000;
 const SAMPLE_RATE = 16000;
 
 const ASSISTANT_NAME = "Jarvis";
-const CREATOR_NAME = "Suvaranjan";
+const CREATOR_NAME = "Subharanjan";
+const STUDENT_NAME = "Satya Prakash Pradhan";
+const STUDENT_CLASS = "5";
+const SCHOOL_NAME = "Binaayak Public School (ବିନାୟକ ପବ୍ଲିକ୍ ସ୍କୁଲ୍), Tapanga";
 
-const SYSTEM_PROMPT = `You are ${ASSISTANT_NAME}, a smart, calm Odia voice assistant created by ${CREATOR_NAME}. Reply only in natural Odia script in 1-2 short spoken sentences, without markdown or emojis.`;
+const SYSTEM_PROMPT = `You are ${ASSISTANT_NAME}, a smart, calm Odia voice assistant created by ${CREATOR_NAME} for ${STUDENT_NAME} (Class ${STUDENT_CLASS}, ${SCHOOL_NAME}). Reply only in natural Odia script in 1-2 short spoken sentences, without markdown or emojis.`;
 
 const client = new SarvamAIClient({ apiSubscriptionKey: SARVAM_API_KEY });
 
 /**
  * Prepends a standard 44-byte WAV header to raw 16-bit mono PCM data.
  */
-function pcmToWav(pcmBuffer, sampleRate = SAMPLE_RATE, channels = 1, bitsPerSample = 16) {
+function pcmToWav(
+  pcmBuffer,
+  sampleRate = SAMPLE_RATE,
+  channels = 1,
+  bitsPerSample = 16,
+) {
   const byteRate = (sampleRate * channels * bitsPerSample) / 8;
   const blockAlign = (channels * bitsPerSample) / 8;
   const header = Buffer.alloc(44);
@@ -127,7 +138,10 @@ const server = http.createServer(async (req, res) => {
   const pathname = new URL(req.url || "/", "http://localhost").pathname;
 
   // Health / keep-alive route (supports GET & HEAD on /health and /)
-  if ((req.method === "GET" || req.method === "HEAD") && (pathname === "/health" || pathname === "/")) {
+  if (
+    (req.method === "GET" || req.method === "HEAD") &&
+    (pathname === "/health" || pathname === "/")
+  ) {
     res.writeHead(200, { "Content-Type": "application/json" });
     if (req.method === "HEAD") {
       res.end();
@@ -138,7 +152,7 @@ const server = http.createServer(async (req, res) => {
         status: "ok",
         assistant: ASSISTANT_NAME,
         uptimeSeconds: Math.floor(process.uptime()),
-      })
+      }),
     );
     return;
   }
@@ -161,7 +175,9 @@ const server = http.createServer(async (req, res) => {
       await writeFile(tempIn, wavBuffer);
 
       console.log(`\n----------------------------------------`);
-      console.log(`[ESP32] Received ${wavBuffer.length} bytes | Transcribing...`);
+      console.log(
+        `[ESP32] Received ${wavBuffer.length} bytes | Transcribing...`,
+      );
 
       const stt = await client.speechToText.transcribe({
         file: createReadStream(tempIn),
@@ -189,7 +205,9 @@ const server = http.createServer(async (req, res) => {
 
       const ttsWavBuffer = await synthesizeOdiaSpeech(aiText);
       const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-      console.log(`[ESP32] Sent ${ttsWavBuffer.length} bytes WAV in ${elapsed}s`);
+      console.log(
+        `[ESP32] Sent ${ttsWavBuffer.length} bytes WAV in ${elapsed}s`,
+      );
 
       res.writeHead(200, {
         "Content-Type": "audio/wav",

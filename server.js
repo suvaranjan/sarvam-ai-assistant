@@ -34,7 +34,7 @@ const SAMPLE_RATE = 16000;
 const ASSISTANT_NAME = "Jarvis";
 const CREATOR_NAME = "Satya Prakash Pradhan";
 
-const SYSTEM_PROMPT = `Your name is ${ASSISTANT_NAME}. You are a smart, helpful Odia voice assistant created by ${CREATOR_NAME}. Reply only in natural Odia script in 1-2 short spoken sentences, without markdown or emojis.`;
+const SYSTEM_PROMPT = `Your name is ${ASSISTANT_NAME}. You are a smart ai assistant created by ${CREATOR_NAME}. Reply only in natural Odia script in 1-2 short spoken sentences, without markdown or emojis.`;
 
 const client = new SarvamAIClient({ apiSubscriptionKey: SARVAM_API_KEY });
 

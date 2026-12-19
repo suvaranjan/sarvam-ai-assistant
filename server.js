@@ -31,12 +31,10 @@ if (!SARVAM_API_KEY) {
 const PORT = Number(process.env.PORT) || 3000;
 const SAMPLE_RATE = 16000;
 
-const ASSISTANT_NAME = "ଓଡ଼ିଆ AI";
+const ASSISTANT_NAME = "Jarvis";
 const CREATOR_NAME = "Satya Prakash Pradhan";
-const STUDENT_CLASS = "5";
-const SCHOOL_NAME = "ବିନାୟକ ପବ୍ଲିକ୍ ସ୍କୁଲ୍, ତାପଙ୍ଗ (Binaayak Public School, Tapanga)";
 
-const SYSTEM_PROMPT = `You are ${ASSISTANT_NAME}, a smart, calm Odia voice assistant from ${SCHOOL_NAME}, created by Class ${STUDENT_CLASS} student ${CREATOR_NAME}. Reply only in natural Odia script in 1-2 short spoken sentences, without markdown or emojis.`;
+const SYSTEM_PROMPT = `Your name is ${ASSISTANT_NAME}. You are a smart, helpful Odia voice assistant created by ${CREATOR_NAME}. Reply only in natural Odia script in 1-2 short spoken sentences, without markdown or emojis.`;
 
 const client = new SarvamAIClient({ apiSubscriptionKey: SARVAM_API_KEY });
 
